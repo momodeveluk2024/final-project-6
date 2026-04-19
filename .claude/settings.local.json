@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(unzip -p \"AhmedMohammadNurifinal_1.docx\" word/document.xml)",
+      "Bash(python -c ' *)",
+      "Read(//tmp/**)",
+      "Bash(pnpm -v)",
+      "Bash(pnpm install *)",
+      "Bash(npx prisma *)",
+      "Bash(tasklist)",
+      "Bash(wmic process *)",
+      "Bash(powershell -Command 'Get-Process node -ErrorAction SilentlyContinue | Select-Object Id, @{N='\\\\''CommandLine'\\\\'';E={\\(Get-CimInstance Win32_Process -Filter \"ProcessId=$\\($_.Id\\)\"\\).CommandLine}} | Format-Table -AutoSize -Wrap')",
+      "Bash(taskkill //PID 23112 //F)",
+      "Bash(taskkill //PID 13740 //F)",
+      "Bash(npx tsc *)",
+      "Bash(pnpm --filter chat-host add react-markdown remark-gfm)"
+    ]
+  }
+}

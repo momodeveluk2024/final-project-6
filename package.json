@@ -1,0 +1,24 @@
+{
+  "name": "mcp-web-controller",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Practical demo for 'Controlling Web Application Using AI Agents and MCP' — Ahmed Mohammad et al., Knowledge University.",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "dev": "concurrently -n cms,mcp,host -c magenta,cyan,green \"pnpm --filter cms dev\" \"pnpm --filter mcp-server dev\" \"pnpm --filter chat-host dev\"",
+    "build": "pnpm -r build",
+    "seed": "pnpm --filter cms seed",
+    "db:reset": "pnpm --filter cms db:reset",
+    "mcp:inspect": "npx @modelcontextprotocol/inspector http://localhost:3002/mcp"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "typescript": "^5.7.3"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "dependencies": {
+    "jose": "^5.9.6"
+  }
+}

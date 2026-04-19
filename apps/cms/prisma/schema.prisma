@@ -1,0 +1,116 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Post {
+  id        Int      @id @default(autoincrement())
+  slug      String   @unique
+  title     String
+  summary   String?
+  content   String
+  imageUrl  String?
+  status    String   @default("published")
+  author    String   @default("Ahmed")
+  createdBy String   @default("human")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  isHero    Boolean? @default(false)
+  tags      Tag[]    @relation("PostToTag")
+}
+
+model Media {
+  id         Int      @id @default(autoincrement())
+  filename   String
+  mimeType   String
+  size       Int
+  url        String
+  uploadedBy String   @default("human")
+  uploadedAt DateTime @default(now())
+}
+
+model ErrorLog {
+  id        Int      @id @default(autoincrement())
+  level     String
+  message   String
+  source    String
+  createdAt DateTime @default(now())
+}
+
+model TeamMember {
+  id        Int      @id @default(autoincrement())
+  name      String
+  title     String
+  role      String
+  imageUrl  String?
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Program {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  category    String
+  type        String   @default("degree")
+  imageUrl    String?
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Seminar {
+  id        Int      @id @default(autoincrement())
+  title     String
+  speaker   String
+  date      String
+  status    String   @default("upcoming")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ResearchTopic {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  createdAt DateTime @default(now())
+}
+
+model Publication {
+  id        Int      @id @default(autoincrement())
+  title     String
+  author    String
+  date      String
+  imageUrl  String?
+  topic     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model SiteSettings {
+  id        Int      @id @default(autoincrement())
+  key       String   @unique
+  value     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Tag {
+  id    Int    @id @default(autoincrement())
+  name  String @unique
+  posts Post[] @relation("PostToTag")
+}
+
+model SkillsAgent {
+  id           Int      @id @default(autoincrement())
+  name         String   @unique
+  description  String?
+  instructions String
+  icon         String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
